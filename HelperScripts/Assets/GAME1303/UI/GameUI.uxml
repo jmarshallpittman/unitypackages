@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  GAME 1303 - GameUI.uxml
+
+  All five required screens in one document. UIManager shows exactly one at a time.
+
+  THE NAMES MATTER. UIManager finds these elements by their name attribute:
+      title-screen  hud  pause-screen  win-screen  lose-screen
+      score-label  combo-label  health-bar-fill  final-score-label
+      start-button  quit-button
+      resume-button  pause-restart-button  pause-menu-button
+      play-again-button  win-menu-button
+      retry-button  lose-menu-button
+
+  Every button name is UNIQUE. UI Toolkit's Q<Button>("name") returns only the
+  FIRST match, so two buttons sharing a name means the second one silently does
+  nothing when clicked - a dead end, which costs a point in Screen Layout.
+
+  Rename one here and you must rename it in UIManager.cs too.
+
+  THIS IS DELIBERATELY PLAIN. Restyling it is the graded design decision in Ex 7
+  and in the Screen Layout milestone. Shipping it unchanged loses that point.
+-->
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/GAME1303/UI/GameUI.uss" />
+
+    <ui:VisualElement name="root" class="root">
+
+        <!-- ============================================ TITLE -->
+        <ui:VisualElement name="title-screen" class="screen screen--center">
+            <ui:Label text="YOUR GAME TITLE" name="game-title" class="title" />
+            <ui:Label text="A one-line hook goes here." class="subtitle" />
+            <ui:VisualElement class="button-row">
+                <ui:Button text="START" name="start-button" class="button button--primary" />
+                <ui:Button text="QUIT" name="quit-button" class="button" />
+            </ui:VisualElement>
+            <ui:Label text="Move: WASD / Left Stick    Jump: Space    Pause: Esc"
+                      class="controls" />
+        </ui:VisualElement>
+
+        <!-- ============================================ HUD -->
+        <ui:VisualElement name="hud" class="screen screen--hud">
+            <ui:VisualElement class="hud-top-left">
+                <ui:VisualElement class="health-bar">
+                    <ui:VisualElement name="health-bar-fill" class="health-bar__fill" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-top-right">
+                <ui:Label text="0" name="score-label" class="score" />
+                <ui:Label text="" name="combo-label" class="combo" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ============================================ PAUSE -->
+        <ui:VisualElement name="pause-screen" class="screen screen--center screen--dim">
+            <ui:Label text="PAUSED" class="title title--small" />
+            <ui:VisualElement class="button-row">
+                <ui:Button text="RESUME" name="resume-button" class="button button--primary" />
+                <ui:Button text="RESTART" name="pause-restart-button" class="button" />
+                <ui:Button text="QUIT TO TITLE" name="pause-menu-button" class="button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ============================================ WIN -->
+        <ui:VisualElement name="win-screen" class="screen screen--center screen--dim">
+            <ui:Label text="YOU WIN" class="title title--win" />
+            <ui:Label text="0" name="final-score-label" class="subtitle" />
+            <ui:VisualElement class="button-row">
+                <ui:Button text="PLAY AGAIN" name="play-again-button" class="button button--primary" />
+                <ui:Button text="QUIT TO TITLE" name="win-menu-button" class="button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ============================================ LOSE -->
+        <ui:VisualElement name="lose-screen" class="screen screen--center screen--dim">
+            <ui:Label text="YOU DIED" class="title title--lose" />
+            <ui:VisualElement class="button-row">
+                <ui:Button text="TRY AGAIN" name="retry-button" class="button button--primary" />
+                <ui:Button text="QUIT TO TITLE" name="lose-menu-button" class="button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>
